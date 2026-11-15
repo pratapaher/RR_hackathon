@@ -12,6 +12,8 @@ export default function AudioDeck() {
   const masterRef = useRef<GainNode | null>(null);
   const ambienceRef = useRef<AudioBufferSourceNode | null>(null);
   const anthemRef = useRef<HTMLAudioElement | null>(null);
+  const playCountRef = useRef(0);
+  const hasTriggeredRef = useRef(false);
 
   const initAudio = useCallback(() => {
     try {
@@ -56,25 +58,39 @@ export default function AudioDeck() {
     }
   }, [isMuted]);
 
-  // Schedule IPL Anthem to play exactly 5 seconds after entry
+  // Schedule IPL Anthem to play 5 seconds after entry, exactly 2 times and then stop
   useEffect(() => {
     const audio = new Audio("/ipl-anthem.mp3");
-    audio.loop = true;
+    audio.loop = false; // Must NOT loop indefinitely
     audio.volume = 0.55;
     anthemRef.current = audio;
 
-    let hasTriggered = false;
+    const handleEnded = () => {
+      playCountRef.current += 1;
+      // Play exactly 2 times total
+      if (playCountRef.current < 2 && anthemRef.current && !isMuted) {
+        anthemRef.current.currentTime = 0;
+        anthemRef.current.play().catch(() => {});
+      } else {
+        // Permanently stop after 2 plays
+        if (anthemRef.current) {
+          anthemRef.current.pause();
+        }
+      }
+    };
+
+    audio.addEventListener("ended", handleEnded);
 
     const playAnthem = () => {
-      if (!anthemRef.current || isMuted) return;
-      hasTriggered = true;
+      if (!anthemRef.current || isMuted || playCountRef.current >= 2) return;
+      hasTriggeredRef.current = true;
       anthemRef.current
         .play()
         .then(() => setIsPlaying(true))
         .catch(() => {
           // If browser strictly blocks unprompted autoplay, play on very first touch/scroll
           const playOnGesture = () => {
-            if (anthemRef.current && !isMuted) {
+            if (anthemRef.current && !isMuted && playCountRef.current < 2) {
               anthemRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
             }
             window.removeEventListener("click", playOnGesture);
@@ -87,13 +103,14 @@ export default function AudioDeck() {
         });
     };
 
-    // User requirement: "it must player after 5 sc later of enter, directly it must played"
+    // Trigger after 5 seconds
     const timer = setTimeout(() => {
       playAnthem();
     }, 5000);
 
     return () => {
       clearTimeout(timer);
+      audio.removeEventListener("ended", handleEnded);
       if (anthemRef.current) {
         anthemRef.current.pause();
         anthemRef.current.src = "";
@@ -129,7 +146,8 @@ export default function AudioDeck() {
     }
     if (anthemRef.current) {
       anthemRef.current.muted = isMuted;
-      if (!isMuted && anthemRef.current.paused) {
+      // Only resume if within the 2-play limit
+      if (!isMuted && anthemRef.current.paused && playCountRef.current < 2 && hasTriggeredRef.current) {
         anthemRef.current.play().catch(() => {});
       }
     }
