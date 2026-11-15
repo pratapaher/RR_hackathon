@@ -11,6 +11,7 @@ export default function AudioDeck() {
   const contextRef = useRef<AudioContext | null>(null);
   const masterRef = useRef<GainNode | null>(null);
   const ambienceRef = useRef<AudioBufferSourceNode | null>(null);
+  const anthemRef = useRef<HTMLAudioElement | null>(null);
 
   const initAudio = useCallback(() => {
     try {
@@ -55,7 +56,52 @@ export default function AudioDeck() {
     }
   }, [isMuted]);
 
-  // Auto-start on mount + resume on first user interaction if blocked by browser policy
+  // Schedule IPL Anthem to play exactly 5 seconds after entry
+  useEffect(() => {
+    const audio = new Audio("/ipl-anthem.mp3");
+    audio.loop = true;
+    audio.volume = 0.55;
+    anthemRef.current = audio;
+
+    let hasTriggered = false;
+
+    const playAnthem = () => {
+      if (!anthemRef.current || isMuted) return;
+      hasTriggered = true;
+      anthemRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          // If browser strictly blocks unprompted autoplay, play on very first touch/scroll
+          const playOnGesture = () => {
+            if (anthemRef.current && !isMuted) {
+              anthemRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+            }
+            window.removeEventListener("click", playOnGesture);
+            window.removeEventListener("touchstart", playOnGesture);
+            window.removeEventListener("scroll", playOnGesture);
+          };
+          window.addEventListener("click", playOnGesture, { once: true });
+          window.addEventListener("touchstart", playOnGesture, { once: true });
+          window.addEventListener("scroll", playOnGesture, { once: true });
+        });
+    };
+
+    // User requirement: "it must player after 5 sc later of enter, directly it must played"
+    const timer = setTimeout(() => {
+      playAnthem();
+    }, 5000);
+
+    return () => {
+      clearTimeout(timer);
+      if (anthemRef.current) {
+        anthemRef.current.pause();
+        anthemRef.current.src = "";
+      }
+    };
+  }, [isMuted]);
+
+  // Auto-start crowd on mount + resume on first user interaction if blocked by browser policy
   useEffect(() => {
     initAudio();
 
@@ -80,6 +126,12 @@ export default function AudioDeck() {
     if (masterRef.current && contextRef.current) {
       const now = contextRef.current.currentTime;
       masterRef.current.gain.setTargetAtTime(isMuted ? 0 : 0.28, now, 0.08);
+    }
+    if (anthemRef.current) {
+      anthemRef.current.muted = isMuted;
+      if (!isMuted && anthemRef.current.paused) {
+        anthemRef.current.play().catch(() => {});
+      }
     }
   }, [isMuted]);
 
