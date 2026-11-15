@@ -1,0 +1,144 @@
+{
+  "project_title": "Rajasthan Royals SupeRR Selector Season 2 - IPL 2027 Auction Intelligence Hub",
+  "theme": "dark",
+  "archetype": "THE PERFORMANCE PRO / CHAMPIONSHIP SPORTS BROADCAST",
+  "typography": {
+    "font_family_heading": "Outfit, sans-serif",
+    "font_family_body": "Plus Jakarta Sans, sans-serif",
+    "font_family_mono": "JetBrains Mono, monospace",
+    "imports": [
+      "@import \"@fontsource-variable/outfit\";",
+      "@import \"@fontsource-variable/plus-jakarta-sans\";",
+      "@import \"@fontsource-variable/jetbrains-mono\";"
+    ],
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headings": "font-black tracking-tight uppercase text-white",
+      "labels": "font-mono uppercase tracking-[0.18em] text-xs font-semibold",
+      "stats": "font-mono font-bold tracking-tight"
+    }
+  },
+  "colors": {
+    "palette": {
+      "royals_pink": "#EA1B84",
+      "royals_pink_glow": "rgba(234, 27, 132, 0.4)",
+      "midnight_navy_deep": "#001026",
+      "midnight_navy_card": "rgba(7, 22, 48, 0.85)",
+      "championship_gold": "#EAA822",
+      "championship_gold_glow": "rgba(234, 168, 34, 0.35)",
+      "field_green_dark": "#0A2A18",
+      "field_green_turf": "#124729",
+      "delta_positive_green": "#10B981",
+      "delta_accent_green": "#34D399"
+    },
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#001026",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8"
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#071630",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#EA1B84",
+          "error": "#EF4444",
+          "success": "#10B981"
+        }
+      },
+      {
+        "name": "card_glass",
+        "kind": "glass",
+        "contrast_against": "#0A192F",
+        "guarantee": "backdrop-blur-md bg-[#071630]/85 border border-[#EA1B84]/25",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "gold": "#EAA822",
+          "pink": "#EA1B84",
+          "positive": "#10B981"
+        }
+      },
+      {
+        "name": "hero",
+        "kind": "gradient",
+        "contrast_against": "#051329",
+        "guarantee": "radial-gradient(circle at 50% 20%, rgba(234,27,132,0.18), transparent 70%), linear-gradient(to bottom, #001026, #071630)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#CBD5E1"
+      },
+      {
+        "name": "cricket_field",
+        "kind": "gradient",
+        "contrast_against": "#072013",
+        "guarantee": "repeating-linear-gradient(90deg, #0A2A18, #0A2A18 40px, #124729 40px, #124729 80px)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#A7F3D0"
+      },
+      {
+        "name": "badge_pink",
+        "kind": "solid",
+        "bg": "#EA1B84",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#FFE4E6"
+      },
+      {
+        "name": "badge_gold",
+        "kind": "solid",
+        "bg": "#EAA822",
+        "on_bg": "#001026",
+        "on_bg_muted": "#1E293B"
+      }
+    ],
+    "accent": "#EA1B84",
+    "on_accent": "#FFFFFF"
+  },
+  "entry_surfaces": {
+    "/": "broadcast command hub — animated franchise ticker top, fast-scan HUD with positive delta philosophy & 3 spotlight filters, 3D CSS isometric field with dual clutch roster toggles, split-stage player inspector with PDI gauge and radar, pressure scenario engine, and auction war room budget simulator"
+  },
+  "visual_enhancers": {
+    "grid_borders": "1px solid rgba(234, 27, 132, 0.2)",
+    "isometric_field": "transform: perspective(1000px) rotateX(48deg) rotateZ(-12deg); with glowing 30-yard ring, boundary rope, crease lines, floodlight beams, and gold ember particles",
+    "split_stage": "45% cinematic silhouette cutout in jersey colors with pink/gold rim-light aura, 55% data card with Delta badge, PDI radial gauge, 5-axis Radar chart vs IPL benchmark",
+    "sound_and_feel": "Tactical broadcast overlays, neon tick badges, high-contrast numeric callouts"
+  },
+  "components_layout": {
+    "header_hud": "Fixed/sticky glass header with RR SupeRR Selector Season 2 crest, live purse indicator (₹120.00 Cr budget), Methodology PDF trigger, and headline banner 'Why Positive Delta Lift (Δ-SR & Δ-Econ) Wins Trophies'",
+    "fast_scan_pills": "3 clickable filter pills: (1) Extreme Crunch (RRR ≥ 11.5 in Overs 18-20), (2) Collapse Rescue (3+ wkts down in Powerplay), (3) SMS Stadium Jaipur (80m Outfield & Holding Spin Specialists). Clicking triggers spotlight animations on the 3D field",
+    "isometric_field_section": "Interactive pitch arena with metallic dual toggle [TOP 10 CLUTCH BATTERS / TOP 10 HIGH-PRESSURE BOWLERS]. Tactical positions (Finisher, Anchor, Powerplay Enforcer, Death Over Specialist, Holding Spinner). Animated tokens with Rank, Name, Role badge, and live hover preview",
+    "player_inspector_stage": "Split-view inspection: Left player silhouette cutout with dynamic jersey number + role tag; Right stats suite with Δ-SR/Δ-Econ badge, Pressure Dominance Index (PDI) 0-100 gauge, Dot-ball %, 5-axis Recharts Radar (Clutch Hitting, Boundary %, Dot Ball Control, Death Overs Index, Stadium Fit), signature pressure moments (e.g. Shashank 29 off 11 vs KKR, Santner 3/14 in Jaipur dustbowl), and RR SMS Stadium Fit verdict",
+    "pressure_simulator": "Real-time match state calculator: Sliders for Target (140-240), Balls Remaining (6-36), Wickets Down (2-8). Computes Required Run Rate (RRR) live, assesses match pressure index (Low/High/Extreme Crisis), and surfaces the #1 algorithmic pick from RR shortlist to deploy",
+    "auction_purse_room": "War room with allocation slots for target acquisitions (Shashank Singh, Mitchell Santner, Arshdeep Singh, Phil Salt, Noor Ahmad, etc.), target bid brackets (Base, Expected, Ceiling), purse impact bar, and contingency paths",
+    "methodology_modal": "Comprehensive analytical framework popup detailing formula for Δ-SR, Δ-Econ, Pressure Dominance Index (PDI), and Sawai Mansingh Stadium pitch weightings with PDF download export action"
+  },
+  "motion": {
+    "framer_motion_usage": "Direct child wrappers with staggered fadeIn, spring transitions for player tokens traversing tactical zones on toggle change, pulse glow on spotlighted players",
+    "transitions": "transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease",
+    "accessibility_reduced_motion": "Wrap animation variants with reduced-motion checks"
+  },
+  "accessibility": {
+    "contrast_check": "All text tokens exceed 4.5:1 ratio on deep navy #001026 and #071630 panels",
+    "testing_attributes": "All filters, toggles, player cards, sliders, and modal triggers must have unambiguous data-testid attributes (e.g. data-testid='filter-pill-extreme-crunch', data-testid='toggle-batters', data-testid='player-token-1', data-testid='slider-target', data-testid='btn-download-methodology')"
+  },
+  "instructions_to_main_agent": [
+    "Build a broadcast-grade single page application in frontend/src/pages/Home.tsx (or structured modular components in src/components/selector/)",
+    "Implement 10 Clutch Batters and 10 High-Pressure Bowlers with real realistic IPL stats, clutch delta metrics, and authentic cricket scenarios",
+    "Render the 3D Cricket Field using pure CSS 3D transforms (perspective + rotateX + rotateZ) with pitch stripes, crease markings, 30-yard circle ring, and glowing tactical pins",
+    "Use Recharts RadarChart for the 5-dimensional skill comparison vs IPL Average and circular SVG / recharts pie for PDI gauge",
+    "Implement the live interactive Pressure Scenario Simulator and Auction War Room with reactive state calculations",
+    "Use Sonner for auction budget warnings, scenario simulation outputs, and methodology PDF generation confirmations",
+    "Ensure dark mode is applied by default in index.html with class='dark' and index.css configured with the Royals color system"
+  ]
+}
