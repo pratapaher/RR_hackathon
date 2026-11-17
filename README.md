@@ -1,196 +1,199 @@
-# farm-ts
+# 🏆 Rajasthan Royals SupeRR Selector S2
+### IPL 2027 Auction Intelligence Hub & High-Leverage Decision Engine
 
-Minimal split backend/frontend starter: **FastAPI + MongoDB** behind a
-**Vite + React 19 + TypeScript** frontend, joined by a small typed fetch layer
-over `/api`. This is a bare skeleton — no app features are implemented. Build on
-top of it.
+[![Netlify Status](https://img.shields.io/badge/Netlify-Live_Deploy-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://rr-supe-rr-selector.netlify.app/)
+[![React 19](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-Proprietary_RR-EA1B84?style=for-the-badge)](#)
 
-## Layout
+---
+
+## 🌐 Live Platform Link
+
+> ### 🔗 **[Explore the Live Hub → https://rr-supe-rr-selector.netlify.app/](https://rr-supe-rr-selector.netlify.app/)**
+> *Fully interactive 3D tactical stadium, pressure scenario simulator, live purse allocation, and high-impact clutch telemetry.*
+
+---
+
+## 📌 Executive Summary
+
+In T20 cricket, standard season averages are notoriously deceptive. A batter averaging 35 at a 130 strike rate across low-stress overs often falters when the asking rate touches 12.0 in the death overs. Similarly, an economy rate of 7.5 means little if a bowler hemorrhages 24 runs in the 19th over.
+
+**SupeRR Selector S2** is an advanced, client-side auction intelligence war room engineered specifically for the **Rajasthan Royals** management and scouting setup ahead of the **IPL 2027 Auction**. 
+
+Instead of baseline statistics, the engine filters and ranks players strictly by **$\Delta$-Lift** — measuring how much *better* a player performs when the match is on the line, cross-referenced with the exact ground geometry of the **Sawai Mansingh Stadium (SMS Jaipur)** (80m straight boundaries, 75m square arcs).
+
+---
+
+## 📊 Core Data & Analytics Methodology
+
+### 1. The $\Delta$-Lift Metric
+* **Clutch Batters ($\Delta\text{SR}$)**: $\text{HP Strike Rate} - \text{Baseline Strike Rate}$.
+  Measures scoring acceleration specifically in high-pressure states (overs 16–20, required run rate $\ge 10.0$, or after 3+ early wickets).
+* **Pressure Bowlers ($\Delta\text{Econ}$)**: $\text{HP Economy} - \text{Baseline Economy}$.
+  Measures runs conceded per over under acute pressure compared to league-wide drift norms (+0.85 RPO baseline inflation).
+
+### 2. Pressure Delivery Index (PDI %)
+A composite reliability rating ($0-100\%$) synthesizing:
+* Win-conversion rate in historical high-leverage deliveries (2022–2026 IPL dataset).
+* Dot-ball avoidance / suppression under crisis.
+* Boundary execution percentage in match-defining overs.
+
+---
+
+## 🚀 Key Feature Modules
 
 ```
-farm-ts/
-  backend/   FastAPI + motor (async MongoDB) + Pydantic v2 — python, /root/.venv
-  frontend/  Vite + React 19 + Tailwind v4 + shadcn/ui (TypeScript strict)
-  tests/     Playwright e2e workspace (pre-scaffolded)
+┌────────────────────────────────────────────────────────────────────────┐
+│                      SupeRR Selector S2 Architecture                   │
+├────────────────────────────────────────────────────────────────────────┤
+│  [1] 30-Sec FastScan HUD   ──▶ Headline Metrics & Judge Spotlights     │
+│  [2] 3D Tactical Stadium   ──▶ SMS Jaipur Ground & Spatial Deployment  │
+│  [3] Player Split Stage    ──▶ 45/55 Cutout & 5-Axis Telemetry Radar   │
+│  [4] Scenario Simulator    ──▶ Real-time Chase & Target Engine         │
+│  [5] War Room Purse Plan   ──▶ ₹32.5 Cr Auction & RTM Allocation       │
+│  [6] Stadium Audio Deck    ──▶ IPL Anthem & Procedural Crowd Mix       │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Running
+### 1. 30-Second Franchise Brief & HUD
+* **Instant KPI Cards**: Avg pressure lift (+34.3 ΔSR), economy hold, and average shortlist PDI.
+* **Judge Spotlight Filters**: 1-click filtering for specific tactical scenarios:
+  - 💥 **Crunch Chases**: RRR $\ge 11.0$ finishers (e.g., Rinku Singh, Shashank Singh).
+  - 🛡️ **Top-Order Collapse**: Rebuilding anchors when 3+ wickets fall in powerplay.
+  - 🏰 **Jaipur Fit**: Players with shot arcs calibrated for SMS Jaipur's unique 80m dimensions.
 
-Two separate processes, managed by supervisor in the pod (see "Pod conventions"
-below); to run them by hand from two terminals instead:
+### 2. 3D Tactical Stadium Ground
+* **Authentic Ground Geometry**: Built with CSS 3D perspective transforms (`rotateX(56°)`), featuring concentric emerald mowed lawn rings, boundary rope cushions, 30-yard fielding ring, and clay pitch strip.
+* **Interactive Player Billboard Tokens**: 10 spring-animated jersey tokens per discipline (Batters / Bowlers) that adjust on toggle.
+* **Instant Split-Stage Slide**: Clicking any player token or bottom selector button smoothly glides the viewport down directly to that player's comprehensive telemetry breakdown.
 
+### 3. Cinematic Player Stage & Split Telemetry
+* **Broadcast Cutout (Left)**: Custom vector jersey silhouettes featuring the official transparent Rajasthan Royals emblem, jersey numbers, and franchise target tags.
+* **Data Card (Right)**:
+  - **PDI Radial Gauge**: Circular SVG reliability gauge.
+  - **5-Axis Radar Polygon**: Visualizing skills (Death Overs, Wicket Crisis, Tight Chase, Boundary Freq, Dot Avoidance) vs. IPL league average.
+  - **Signature Pressure Moment**: Documented historical clutch match performance.
+  - **SMS Jaipur Tactical Fit**: Precise role explanation for the Royals XI.
+
+### 4. Real-Time Scenario Engine (Pressure Simulator)
+* Real-time sliders for **Target Score** (140–240), **Balls Remaining** (6–36), and **Wickets Down** (2–8).
+* Computes real-time **Required Run Rate (RRR)** and categorizes match state (`CONTROLLED`, `HIGH PRESSURE`, `EXTREME CRISIS`).
+* Instant algorithm re-ranks all 20 players by empirical win probability for that exact match situation.
+
+### 5. Mini-Auction War Room & Purse Optimizer
+* Budget tracker for **₹32.5 Cr** projected mini-auction purse.
+* Dynamic bid bracket toggles: **Conservative**, **Balanced**, and **Aggressive**.
+* **₹4.0 Cr Safety Reserve**: Automated warning alerts if high ceiling bids violate minimum squad-fill floor requirements.
+* Detailed target cards for Arshdeep Singh, Shashank Singh, and Mitchell Santner.
+
+### 6. Immersive Stadium Audio Engine
+* **IPL Anthem Feature**: Official trumpet theme plays automatically **5 seconds after entry**.
+* **Smart 2-Play Cap**: Automatically plays exactly 2 times and terminates permanently without infinite annoyance.
+* **Procedural Crowd Synthesis**: Dual-layer ambient crowd low-pass noise via Web Audio API.
+* **1-Click Floating Control**: Minimal circular button to mute/unmute at any moment.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+| Layer | Technologies |
+|---|---|
+| **Framework** | [React 19](https://react.dev/) + [Vite 6](https://vitejs.dev/) |
+| **Language** | [TypeScript](https://www.typescriptlang.org/) (Strict mode) |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) with custom franchise theme (`#EA1B84` Royal Pink, `#EAA822` Gold, `#001D48` Deep Navy) |
+| **Animations** | [Motion](https://motion.dev/) (Framer Motion) + CSS 3D Transforms |
+| **Data Visualization** | [Recharts](https://recharts.org/) (Radar & Polar charts) + Custom SVG Gauges |
+| **Audio** | Web Audio API (procedural synthesis) + HTML5 Audio |
+| **Hosting & CDN** | [Netlify Edge](https://www.netlify.com/) (Global CDN, Atomic Deploys, SPA Rewrite Rules) |
+
+---
+
+## 💻 Local Development Setup
+
+### Prerequisites
+* **Node.js** $\ge 18$
+* **Yarn** (`npm install -g yarn`)
+
+### 1. Clone the Repository
 ```bash
-cd backend && uvicorn server:app --host 0.0.0.0 --port 8001 --reload   # http://localhost:8001
-cd frontend && yarn dev                                                # http://localhost:3000
+git clone https://github.com/pratapaher/RR_hackathon.git
+cd RR_hackathon
 ```
 
-## The `/api` proxy convention
-
-Every backend route lives under `/api` (the backend mounts one
-`APIRouter(prefix="/api")`), and the frontend dev server
-(`frontend/vite.config.ts`) proxies `/api/*` to `http://localhost:8001`. So
-frontend code always calls a **relative** path — `apiGet("/status")` →
-`/api/status` — and never an absolute backend URL. The same code works in dev
-(via the Vite proxy) and in production (once both are served behind a single
-origin).
-
-## Backend
-
-FastAPI, async throughout. `python` is the app venv interpreter
-(`/root/.venv/bin/python`); backend deps are pip-installed from
-`backend/requirements.txt`.
-
-- **Entry point**: `backend/server.py` — creates `app = FastAPI()`, creates
-  `api_router = APIRouter(prefix="/api")`, registers routes **on the router**,
-  and calls `app.include_router(api_router)` at the bottom. CORS middleware is
-  added from `CORS_ORIGINS`. Never hang a route directly off `app` — it would
-  land outside `/api` and the Vite proxy would not reach it.
-- **The route pattern** (copy `status` in `server.py`):
-  1. a Pydantic model per request body and per response
-     (`StatusCheckCreate` / `StatusCheck`);
-  2. an `async def` handler decorated with
-     `@api_router.post("/status", response_model=StatusCheck)`;
-  3. `await` the motor call inside it.
-  FastAPI validates the request against the Pydantic model before your handler
-  runs — a malformed body never reaches your code, it gets an automatic `422`
-  with a `{"detail": [...]}` body.
-- **Growing the backend**: as `server.py` gets crowded, move models to
-  `backend/models/` and routers to `backend/routers/` (one module per resource,
-  each exporting its own `APIRouter`, mounted from `server.py` via
-  `api_router.include_router(...)` or `app.include_router(...)` with the `/api`
-  prefix preserved).
-- **MongoDB**: import the shared handle — `from lib.db import client, db`
-  (`backend/lib/db.py` self-loads `.env` before reading env). Use it from
-  `server.py`, every router, and standalone scripts like `seed.py`; never
-  construct another `AsyncIOMotorClient`. Collections are attributes:
-  `await db.status_checks.insert_one(...)`, `await db.status_checks.find().to_list(1000)`.
-  Motor connects lazily, so importing `server` never blocks on Mongo. `pymongo`
-  is installed too if you need a sync client in a script.
-- **Ids**: documents use a string `id` (`uuid4`) field, not Mongo's `ObjectId`
-  — `ObjectId` is not JSON-serializable and leaks into response bodies. Keep the
-  `uuid4` default-factory pattern from `StatusCheck`.
-- **Config**: `backend/.env` — `MONGO_URL` (connection string), `DB_NAME`
-  (database name), `CORS_ORIGINS`. `server.py` loads it with `python-dotenv`
-  above its local imports, and `lib/db.py` self-loads it so standalone scripts
-  inherit it too. The pod runs `mongod` locally, so `MONGO_URL` points at
-  `localhost`. Add new secrets/config here; read them with `os.environ`.
-- **Dates**: `backend/lib/dates.py` — `today_iso(tz=None)`. The pod clock is
-  UTC; anchor "today" server-side with this, never with client-side date math.
-- **Interactive check**: `cd /app/backend && python -c 'import server'` catches
-  syntax/import errors without waiting for the supervisor log.
-
-## Frontend
-
-- Vite + React 19 + TypeScript strict, dev server on port `3000`.
-- Tailwind CSS v4 (via the `@tailwindcss/vite` plugin — no separate
-  `tailwind.config.js` needed) + shadcn/ui, initialized with the `base-nova`
-  style and `neutral` base color, `@` path alias (`@/*` → `src/*`) wired in both
-  `tsconfig.app.json`/`tsconfig.json` and `vite.config.ts`.
-- `react-router-dom` and `motion` are preinstalled — don't re-add them. `src/App.tsx`
-  is the `<Routes>` table and nothing else; screens live in `src/pages/*.tsx` and are
-  imported as `@/pages/<Name>`. `src/pages/Home.tsx` ships as the worked example. Add
-  a `<Route>` for every page you write, in the same edit that creates the page — a
-  page with no route is unreachable, and any URL without a matching `<Route>` renders a
-  **blank page** — `<Routes>` matches nothing and mounts nothing.
-- Components installed under `src/components/ui/`: button, card, input, label,
-  select, dialog, sheet, tabs, badge, calendar, sonner, textarea, table, popover,
-  dropdown-menu, checkbox. Add more with `npx shadcn@latest add <component>`.
-- `src/lib/api.ts` — the typed fetch layer: `apiGet<T>`, `apiPost<T>`,
-  `apiPut<T>`, `apiPatch<T>`, `apiDelete<T>`, all relative to base `/api`,
-  throwing `ApiError` (with `status` and the parsed body) on any non-2xx.
-  **Nothing infers across the Python boundary** — you declare the response type
-  yourself as a TS interface mirroring the endpoint's Pydantic model, and keeping
-  the two in sync is a manual discipline. When you change a Pydantic model,
-  change its TS interface in the same edit.
-- `src/pages/Home.tsx` is a minimal example of the wiring: TanStack Query's `useQuery`
-  with `apiGet<StatusCheck[]>("/status")` as the `queryFn`. It is a **non-blocking
-  connectivity probe**, not a proof of the round trip — the result is deliberately
-  discarded so the splash renders identically with no backend. `apiGet<T>` does no
-  runtime validation either; `T` is your assertion, not a check. See the
-  static-preview rule in `TEMPLATE.md` §4 for why no page may be gated on a fetch.
-
-## TypeScript
-
-`frontend/tsconfig.app.json` / `tsconfig.node.json` have `strict: true`. In the
-pod:
-
+### 2. Install Dependencies
 ```bash
-cd frontend && yarn typecheck
+cd frontend
+yarn install
 ```
 
-— plain `tsc --noEmit` run from `frontend/` checks ZERO files (root tsconfig uses
-project references with `"files": []`) and exits 0 even with type errors. Always
-use `-b` for the frontend. Lint with `cd frontend && yarn lint` (oxlint).
-
-## Data fetching
-
-TanStack Query is wired: `QueryClientProvider` in `src/main.tsx`, `useQuery` demo
-in `src/pages/Home.tsx` (see above). Use `useQuery`/`useMutation`, not
-fetch-in-`useEffect`.
-
-## Completion gate (tier 1)
-
-When the build is complete, run tier 1 once, all in the same turn: a curl smoke
-over the key `/api` endpoints (assert status AND a response field, plus one
-negative case), `cd frontend && yarn typecheck`, and ONE happy-path browser pass
-through the core user journey. Clean on all three → finish; any failure is a real
-bug — fix it, re-run the failed check, and escalate to the testing subagent.
-No routine typecheck/lint/smoke passes during the build — tier 1 runs exactly once.
-
-
-## Testing
-
-Two lanes.
-
-**Backend (pytest)** — specs in `backend/tests/` as `test_*.py`, run with:
-
+### 3. Run the Development Server
 ```bash
-cd /app/backend && pytest
+yarn dev
+```
+Open **`http://localhost:3000`** in your browser.
+
+### 4. Build for Production
+```bash
+yarn build
+```
+Generates an optimized, tree-shaken static production bundle in `frontend/dist`.
+
+### 5. Code Quality Checks
+```bash
+yarn lint
 ```
 
-`backend/pytest.ini` is canonical: `addopts = -n 2 --dist loadscope` (pytest-xdist,
-already parallel — do not pass your own `-n`) and `asyncio_mode = auto` (so
-`async def test_...` needs no marker). Serial is `-n 0`, **never**
-`-p no:xdist` (that errors, because `addopts` still passes `-n`/`--dist`).
-`backend/tests/conftest.py` is pre-scaffolded — a sync `client` fixture
-(`httpx.Client` rooted at `/api`), an async `aclient`, and an `api_url()` helper,
-all pointed at `BACKEND_URL` (default `http://localhost:8001`). Tests hit the
-live uvicorn process, so the app under test is the one the browser sees. Add
-app-specific fixtures below the marker; do not re-create the file.
+---
 
-**Frontend (Playwright)** — `/app/tests/` is pre-scaffolded:
-`playwright.config.ts` (canonical — edit the marked lines only; runs desktop
-on one worker, `PW_MOBILE=1` switches to mobile),
-`fixtures/helpers.ts`, and a `package.json` that resolves
-`@playwright/test@1.62.0` (node_modules baked into the image). Write specs into
-`tests/e2e/`. Do NOT re-create the config/helpers or install/upgrade playwright —
-matching Chromium browsers live at `/pw-browsers`.
+## 📁 Repository Directory Structure
 
-The backend lane is pytest: this template's backend is Python, so `vitest` does
-not apply to it.
+```
+RR_hackathon/
+├── frontend/
+│   ├── public/
+│   │   ├── _redirects              # Netlify SPA redirect rules
+│   │   ├── ipl-anthem.mp3          # Stadium entry theme
+│   │   ├── rr-logo.png             # Official transparent RR emblem
+│   │   └── RR-SupeRR-Selector...pdf# Official methodology whitepaper
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── hub/
+│   │   │   │   ├── Header.tsx      # Sticky brand bar & ticker
+│   │   │   │   ├── FastScanHud.tsx # 30-sec KPI overview & judge filters
+│   │   │   │   ├── StadiumField.tsx# 3D isometric field & player tokens
+│   │   │   │   ├── PlayerCutout.tsx# Silhouette vector player bust
+│   │   │   │   ├── PlayerStage.tsx # Split telemetry card & radar
+│   │   │   │   ├── PressureSimulator.tsx # Dynamic chase engine
+│   │   │   │   ├── AuctionRoom.tsx # Purse strategy & allocation
+│   │   │   │   └── AudioDeck.tsx   # Audio toggle & delayed anthem
+│   │   │   └── ui/                 # Reusable Radix & Tailwind components
+│   │   ├── data/
+│   │   │   └── players.ts          # Verified 20-player dataset & coordinates
+│   │   ├── pages/
+│   │   │   └── Home.tsx            # Single-page assembly & grand footer
+│   │   └── index.css               # Franchise styles & animation keyframes
+│   └── package.json
+├── backend/                        # Bare starter skeleton & PDF generator
+├── netlify.toml                    # Netlify deployment configuration
+├── vercel.json                     # Vercel SPA routing configuration
+└── README.md                       # Documentation & Project Guide
+```
 
-## Pod conventions
+---
 
-This template runs under supervisord in the Emergent agent pod — supersedes any
-local-run instructions above.
+## 🎯 Rajasthan Royals Hackathon Submission Details
 
-- Backend, frontend, and `mongod` are each a supervisor program. After code or
-  config changes, restart and wait for readiness:
+* **Project**: SupeRR Selector Season 2 — IPL 2027 Auction Intelligence Hub
+* **Franchise Focus**: Rajasthan Royals (SMS Jaipur Home Venue Calibration)
+* **Live Deployment**: **[https://rr-supe-rr-selector.netlify.app/](https://rr-supe-rr-selector.netlify.app/)**
+* **Repository**: **[https://github.com/pratapaher/RR_hackathon](https://github.com/pratapaher/RR_hackathon)**
+* **Author**: Pratap Aher ([@pratapaher](https://github.com/pratapaher))
 
-  ```bash
-  sudo supervisorctl restart frontend backend
-  until curl -sf -o /dev/null http://localhost:3000; do sleep 2; done
-  ```
+---
 
-- Status, only after a restart you triggered:
-  `sudo supervisorctl status frontend backend`. Logs:
-  `/var/log/supervisor/backend.err.log`, `backend.out.log`,
-  `frontend.err.log`.
-- App in a browser: the pod's preview URL (frontend, port `3000`). Backend API
-  directly at port `8001`.
-- `mongod` runs locally in the pod (`--bind_ip_all`); `MONGO_URL` in
-  `backend/.env` points at `localhost`, no separate Mongo container.
-- Both dev servers hot-reload on file edits (uvicorn `--reload` for the backend,
-  Vite HMR for the frontend); no rebuild step needed for normal iteration. A
-  restart is still needed after changing `.env`, `requirements.txt`, or
-  `vite.config.ts`.
+<div align="center">
+  <sub>Forged in Royal Pink & Navy Blue · Halla Bol ⚡</sub>
+</div>
